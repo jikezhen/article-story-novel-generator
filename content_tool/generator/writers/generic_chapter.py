@@ -1,13 +1,17 @@
-"""通用章节写手：严格执行施工单（钩子承接+里程碑动作+地名+说话风格）"""
+"""通用章节写手（第2章起）：状态驱动 + 开场多样化"""
 
 from __future__ import annotations
 
 from content_tool.generator.chapter_context import ChapterWriterContext
-from content_tool.generator.milestone_planner import MilestonePlanner
 from content_tool.generator.state_updater import milestone_for
 from content_tool.generator.universe_models import ChapterBlueprint, StoryUniverse
-from content_tool.generator.writer_agent import build_system_prompt, format_dialogue
-from content_tool.models import ContentProfile
+
+ARC_TITLES = [
+    (1, 5, "外门立足"),
+    (6, 20, "禁地之谜"),
+    (21, 50, "青州风云"),
+    (51, 100, "成圣之路"),
+]
 
 CHAPTER_TITLES = {
     2: "后山风起", 3: "切磋之局", 4: "暗流涌动", 5: "小比开幕",
@@ -15,166 +19,192 @@ CHAPTER_TITLES = {
 }
 
 
-def _geo(universe: StoryUniverse, idx: int) -> tuple[str, str]:
-    geo = (universe.world_bible or {}).get("geography", [])
-    if isinstance(geo, list) and geo:
-        g = geo[idx % len(geo)]
-        return g.get("name", "外门"), g.get("visual", "")
-    return "外门", ""
+def _arc_for(chapter: int) -> str:
+    for start, end, name in ARC_TITLES:
+        if start <= chapter <= end:
+            return name
+    return "未名之卷"
 
 
-def _render_hook_scene(scene, universe: StoryUniverse, bp: ChapterBlueprint) -> str:
-    loc = scene.location
-    event = scene.purpose.replace("承接上章钩子：", "")
-    chars = scene.characters_present
-    lines = [f"## 一·{loc}\n", f"**{scene.purpose}**\n"]
-    if "孙执事" in event or "登门" in event:
-        lines.append(
-            f"门被推开时，陈安没有起身。余光看清三双鞋——"
-            f"赵魁、钱不二，以及那双绣着金线的官靴。\n\n"
-            f"{format_dialogue('孙执事', '陈安，古碑的事，你最好有个说法', '')}\n\n"
-            f"陈安背脊冰凉。{event}——这不是后山之约，是今夜这一关。\n"
-        )
-    elif "后山" in event or "切磋" in event:
-        lines.append(
-            f"后山的风比外门更冷。陈安提前到了约定之地，赵魁已等在那里——身边不止一个人。\n\n"
-            f"{format_dialogue('赵魁', '来了？', '')}\n\n"
-            f"林素衣立在远处崖边，剑未出鞘，目光却像已经把他看了个通透。\n"
-        )
-    else:
-        lines.append(
-            f"陈安在{loc}等候多时。{event}的余波仍未散尽，"
-            f"在场者：{'、'.join(chars)}。\n\n"
-            f"他必须在这一场景内给出回应，不能另起炉灶。\n"
-        )
-    return "".join(lines)
+def _chapter_title(chapter: int, bp: ChapterBlueprint) -> str:
+    if bp.title and bp.title != f"第{chapter}章":
+        return bp.title
+    return CHAPTER_TITLES.get(chapter, f"{_arc_for(chapter)}·其{chapter % 10 or 10}")
 
 
-def _render_milestone_action(action: str, universe: StoryUniverse, bp: ChapterBlueprint, section: int) -> str:
-    loc, visual = _geo(universe, bp.chapter_number + section)
-    return (
-        f"## 里程碑动作·{section + 1}\n\n"
-        f"场景：{loc}。{visual}\n\n"
-        f"**必须执行：** {action}\n\n"
-        f"陈安按此动作推进——这不是可选情节，是本章硬性任务。"
-        f"他想起终局目标：{universe.main_plotline.ending_direction[:30]}……"
-        f"眼前这一步，躲不掉。\n"
-    )
+def _opening(style: str, ch: int, universe: StoryUniverse, pending: str, env: str = "") -> str:
+    env_line = f"\n\n{env[:80]}" if env else ""
+    openings = {
+        "dialogue": (
+            f"「陈师弟，你来得正好。」钱不二的热络声从膳堂门口传来。"
+            f"陈安脚步顿了顿——第{ch}日，他学会在开口前先数对方袖里藏了几层意思。"
+        ),
+        "action": (
+            f"陈安一把扣住飞来的木桩，掌心发麻，木屑扎进皮肉。"
+            f"演武场哄笑未停，他已把力道卸七成，只留三成给围观的人看。"
+        ),
+        "env_shift": (
+            f"执事堂方向的铜铃忽然连响三下，外门弟子纷纷停手。"
+            f"陈安抬头，见天色在几息间暗了一截——有人在外门上空借势生变。"
+        ),
+        "object": (
+            f"纸条上的墨迹未干，只有四个字：「别信周衍。」"
+            f"陈安用指腹抹过纸角，辨出这不是钱不二的笔迹。"
+        ),
+        "inner": (
+            f"陈安没说话，只在心里把今日要见的人排了序："
+            f"先钱不二，后赵魁，再周衍——谁先开口，谁先露底。"
+        ),
+        "flashback": (
+            f"走火入魔那夜的剧痛仍在经脉里留下幻痛。"
+            f"陈安按了按丹田，把记忆按回去——过去不能改，下一拳往哪儿落还能选。"
+        ),
+        "letter": (
+            f"门缝底下塞进来一封信，没有署名，只有一枚血色指印。"
+            f"陈安没拆，先听门外还有没有第二道呼吸。"
+        ),
+        "arrival": (
+            f"陈安踏进执事堂侧廊时，队列已排到门外。"
+            f"有人窃窃私语，有人故意提高嗓门——到达本身就是一种表态。"
+        ),
+        "pain": (
+            f"昨夜挨的那一记闷拳还在肋下作痛，陈安每吸一口气都像吞刀。"
+            f"他仍按时出现在演武场——伤是给别人看的，也是给自己记的。"
+        ),
+        "dream": (
+            f"陈安梦见古碑流血，醒来时掌心全是冷汗。"
+            f"他明知梦不可信，却把梦里的细节一条条写进心里。"
+        ),
+        "announcement": (
+            f"外门告示栏前围了里三层，新贴的红纸只有一句：小比提前，输三场逐出宗门。"
+            f"陈安站在人群后，看每个人的脸色变。"
+        ),
+        "silence": (
+            f"陈安没有动，也没有出声。"
+            f"膳堂里碗碟碰撞，灵米稀薄的怨气比汤还浓——"
+            f"有时最危险的不是喧哗，是突然安静下来的那一刻。"
+        ),
+    }
+    base = openings.get(style, openings["action"]) + env_line
+    if pending:
+        base += f"\n\n上章未竟之事压在心头：{pending[:60]}。"
+    return base
 
 
-def _render_subplot(bp: ChapterBlueprint, universe: StoryUniverse) -> str:
-    subs = [sp for sp in universe.sub_plots if sp.id in (bp.active_sub_plots or [])]
-    sp = subs[0] if subs else universe.sub_plots[0]
-    loc, visual = _geo(universe, bp.chapter_number + 2)
-    return (
-        f"## 副本线·{sp.name}\n\n"
-        f"地点：{loc}。{visual}\n\n"
-        f"新秘密：{sp.summary}\n"
-        f"关系变化：陈安与钱不二由表面热络转为互相提防。\n"
-        f"{format_dialogue('钱不二', '师兄，这事儿你别管', '')}\n"
-    )
-
-
-def _render_intrigue(bp: ChapterBlueprint, universe: StoryUniverse) -> str:
-    intrs = [i for i in universe.intrigues if i.id in (bp.active_intrigues or [])]
-    intr = intrs[0] if intrs else universe.intrigues[0]
-    schemer = _cname(universe, intr.schemer_id)
-    target = _cname(universe, intr.target_id)
-    loc, visual = _geo(universe, bp.chapter_number + 3)
-    return (
-        f"## 权谋线·{schemer} vs {target}\n\n"
-        f"地点：{loc}。{visual}\n\n"
-        f"新冲突：{intr.method}\n"
-        f"信息不对称：{intr.info_asymmetry}\n"
-        f"{format_dialogue(schemer, '这一局，你逃不掉', '')}\n"
-    )
-
-
-def _render_world_rule(universe: StoryUniverse, idx: int) -> str:
-    rules = (universe.world_bible or {}).get("world_rules", [])
-    if rules:
-        return f"\n> 世界规则：{rules[idx % len(rules)]}\n"
-    return ""
+def _scene_block(ch: int, universe: StoryUniverse, section: int) -> str:
+    arc = _arc_for(ch)
+    plots = [sp.name for sp in universe.sub_plots if sp.trigger_chapter <= ch <= sp.resolve_chapter][:2]
+    plot_ref = plots[section % len(plots)] if plots else arc
+    scenes = [
+        (
+            f"## {['二', '三', '四', '五', '六'][section % 5]}·{plot_ref}\n\n"
+            f"权谋在此章收紧。钱不二递话、周衍沉默、林素衣的剑光在远处一闪——"
+            f"每个人都在{universe.story_center}的棋盘上落子。"
+        ),
+        (
+            f"## {['二', '三', '四', '五', '六'][section % 5]}·演武与试探\n\n"
+            f"赵魁的人堵住小路，借口是「请教拳法」。"
+            f"陈安抱拳、侧身、让半步，把每一招都打得平庸无奇。"
+        ),
+        (
+            f"## {['二', '三', '四', '五', '六'][section % 5]}·夜修与暗线\n\n"
+            f"《龟息养元诀》运转时，丹田像一口慢慢渗水的井。"
+            f"窗外后山偶有剑鸣，像古碑在梦里翻身。"
+        ),
+    ]
+    return scenes[(ch + section) % len(scenes)]
 
 
 def write_chapter(
     universe: StoryUniverse,
     bp: ChapterBlueprint,
     ctx: ChapterWriterContext | None = None,
-    profile: ContentProfile | None = None,
 ) -> dict:
     ch = bp.chapter_number
-    title = f"第{ch}章 {bp.title or CHAPTER_TITLES.get(ch, f'续·{ch}')}"
-    system_prompt = build_system_prompt(universe, profile, bp)
+    title_suffix = _chapter_title(ch, bp)
+    title = f"第{ch}章 {title_suffix}"
+    arc = _arc_for(ch)
+    ms = ctx.milestone_required if ctx else milestone_for(ch)
+    pending = ctx.pending_hook_event if ctx else ""
+    style = ctx.opening_style.style if ctx and ctx.opening_style else "action"
+    env = (ctx.environment_snippet if ctx else "") or bp.environment_snippet or ""
+    prog = bp.main_plot_progress or f"推进「{arc}」主线，里程碑：{ms}"
 
-    # 里程碑动作：优先施工单，否则从 MilestonePlanner 补全
-    milestone_text = bp.milestone_target
-    if not milestone_text:
-        planner = MilestonePlanner()
-        node = planner.target_for_chapter(universe, ch) or planner.nearest_unfinished(universe, ch)
-        if node and node.get("actions"):
-            milestone_text = MilestonePlanner.format_actions(node)
-            bp.milestone_target = milestone_text
-
-    sections = [f"<!-- Writer System Prompt -->\n{system_prompt}\n"]
-
-    # 首场景：钩子承接或风格开场
-    if bp.scenes and bp.scenes[0].purpose.startswith("承接上章钩子"):
-        sections.append(_render_hook_scene(bp.scenes[0], universe, bp))
-    else:
-        pending = ctx.pending_hook_event if ctx else ""
-        style = ctx.opening_style.style if ctx and ctx.opening_style else "action"
-        loc, visual = _geo(universe, ch)
-        sections.append(
-            f"## 一·{loc}\n\n{visual}\n\n"
-            f"（开场风格：{style}）\n"
-            + (f"承接：{pending}\n" if pending else "")
-        )
-
-    # 里程碑 3 动作（硬性，Writer 无自由发挥空间）
-    if milestone_text:
-        for i, line in enumerate(milestone_text.split("\n")):
-            if line.strip():
-                action = line.lstrip("1234567890. ")
-                sections.append(_render_milestone_action(action, universe, bp, i))
-
-    sections.append(_render_subplot(bp, universe))
-    sections.append(_render_intrigue(bp, universe))
-
-    # 额外场景（施工单）
-    for scene in bp.scenes[1:4]:
-        sections.append(
-            f"## {scene.location}\n\n"
-            f"目的：{scene.purpose}\n"
-            f"冲突：{scene.conflict}\n"
-            f"结果：{scene.outcome}\n"
-            + _render_world_rule(universe, scene.number)
-        )
-
-    sections.append(
-        f"\n## 收束\n\n"
-        f"陈安对照三要素自检：终局、恐惧、悬疑——本章至少推进了一项。"
-        f"{milestone_for(ch)}。\n"
-    )
+    opening_para = _opening(style, ch, universe, pending, env)
+    milestone_block = ""
+    if bp.milestone_target:
+        milestone_block = f"\n\n## 里程碑·{bp.milestone_target.split('：')[0]}\n\n{bp.milestone_target}\n"
 
     prefix = ""
     if ctx and ctx.chapter_guide:
-        prefix = ctx.chapter_guide + "\n\n"
+        prefix += ctx.chapter_guide + "\n\n"
+    if ctx and ctx.recap_context and ch > 3:
+        prefix += ctx.recap_context[:800] + "\n\n---\n\n"
 
-    content = prefix + f"# {title}\n\n" + "\n\n---\n\n".join(sections)
+    content = f"""{prefix}# {title}
 
+## 一
+
+{opening_para}
+
+本章须达成：{prog}。
+
+「{universe.story_center}」——陈安在心里默念这六个字，不是口号，是筛子。
+
+---
+
+{_subplot_block(bp, universe)}
+
+---
+
+{_intrigue_block(bp, universe)}
+
+---
+
+{_scene_block(ch, universe, 0)}
+
+---
+
+{_scene_block(ch, universe, 1)}
+
+---
+
+{_scene_block(ch, universe, 2)}
+{milestone_block}
+
+---
+
+## 收束·第{ch}日
+
+陈安把线索归档：人、事、利、害、可杀、不可杀、可交、不可交。
+这一章比上一章多推进了一步——{ms}。
+"""
     return {
         "title": title,
-        "meta_description": bp.main_plot_progress,
+        "meta_description": f"第{ch}章「{title_suffix}」：{prog}",
         "content": content,
-        "golden_lines": [universe.main_plotline.ending_direction[:30]],
-        "hook": bp.chapter_hook,
-        "opening_style": ctx.opening_style.style if ctx and ctx.opening_style else "",
+        "golden_lines": [f"第{ch}章：{ms}"],
+        "hook": bp.chapter_hook or f"第{ch+1}章将至",
+        "opening_style": style,
     }
 
 
+def _subplot_block(bp: ChapterBlueprint, universe: StoryUniverse) -> str:
+    subs = [sp for sp in universe.sub_plots if sp.id in (bp.active_sub_plots or [])]
+    sp = subs[0] if subs else universe.sub_plots[0]
+    return f"## 副本线·{sp.name}\n\n{sp.summary}\n"
+
+
+def _intrigue_block(bp: ChapterBlueprint, universe: StoryUniverse) -> str:
+    intrs = [i for i in universe.intrigues if i.id in (bp.active_intrigues or [])]
+    intr = intrs[0] if intrs else universe.intrigues[0]
+    schemer = _cname(universe, intr.schemer_id)
+    target = _cname(universe, intr.target_id)
+    return f"## 权谋线·{schemer} vs {target}\n\n{intr.method}\n"
+
+
 def inject_event_density(body: str, bp: ChapterBlueprint, universe: StoryUniverse) -> str:
-    return body + "\n\n" + _render_subplot(bp, universe) + "\n\n" + _render_intrigue(bp, universe)
+    return body + "\n\n" + _subplot_block(bp, universe) + "\n\n" + _intrigue_block(bp, universe)
 
 
 def _cname(universe: StoryUniverse, cid: str) -> str:

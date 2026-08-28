@@ -7,7 +7,6 @@ from content_tool.generator.chapter_context import ChapterWriterContext
 from content_tool.generator.hooks.hook_renderer import render_hook_opening
 from content_tool.generator.hooks.models import ChapterHook
 from content_tool.generator.universe_models import ChapterBlueprint, StoryUniverse
-from content_tool.models import ContentProfile
 from content_tool.generator.writers.generic_chapter import write_chapter as generic_chapter
 from content_tool.generator.writers.xuanhuan_ch1 import write_chapter_one as xuanhuan_ch1
 
@@ -18,7 +17,6 @@ class GenreWriterRouter:
         universe: StoryUniverse,
         blueprint: ChapterBlueprint,
         ctx: ChapterWriterContext | None = None,
-        profile: ContentProfile | None = None,
     ) -> dict:
         opening = ""
         if blueprint.chapter_number > 1:
@@ -30,12 +28,8 @@ class GenreWriterRouter:
             "xuanhuan", "wuxia", "xianxia", "transmigration", "system"
         ):
             result = xuanhuan_ch1(universe, blueprint)
-        elif universe.genre_id in (
-            "xuanhuan", "wuxia", "xianxia", "transmigration", "system"
-        ):
-            result = generic_chapter(universe, blueprint, ctx, profile)
         else:
-            result = generic_chapter(universe, blueprint, ctx, profile)
+            result = generic_chapter(universe, blueprint, ctx)
 
         if opening:
             result["content"] = opening + result.get("content", "")

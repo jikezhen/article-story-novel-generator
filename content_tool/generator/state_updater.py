@@ -1,9 +1,8 @@
-"""逐章状态更新：含 pending_events 清理逻辑"""
+"""逐章状态更新：每章生成后写入 StoryUniverse.current_state"""
 
 from __future__ import annotations
 
 from content_tool.generator.hooks.models import ChapterHook
-from content_tool.generator.milestone_planner import MilestonePlanner
 from content_tool.generator.state_models import ChapterStateDelta, StoryCurrentState
 from content_tool.generator.universe_models import ChapterBlueprint, StoryUniverse
 
@@ -12,12 +11,13 @@ MILESTONE_TABLE: dict[int, str] = {
     2: "孙执事登门施压，后山约战确立",
     3: "后山切磋险胜，发现赵魁禁地线索",
     4: "钱不二与周衍情报战，信任裂痕",
-    5: "外门小比抽签危机",
+    5: "外门小比抽签危机，十年前惨案线索",
     10: "外门小比首轮过关",
-    25: "灵米贪污案收束",
-    50: "古碑选子曝光",
-    75: "主动布局反杀",
-    100: "成圣终局",
+    20: "禁地古碑第二道碑纹亮起",
+    30: "血煞盟标记首次出现",
+    50: "内门关注，身份濒临曝光",
+    75: "古碑选子真相浮出水面",
+    100: "成圣之路终局",
 }
 
 RELATION_PROGRESSION: list[tuple[int, str, str]] = [
@@ -26,6 +26,8 @@ RELATION_PROGRESSION: list[tuple[int, str, str]] = [
     (4, "钱不二", "由拉拢转为互相提防"),
     (5, "周衍", "由沉默转为有限合作"),
     (10, "孙执事", "由漠视转为暗中打压"),
+    (20, "韩长老", "由扫地僧转为点拨者"),
+    (30, "血煞盟", "由潜伏转为接触"),
 ]
 
 
@@ -35,7 +37,11 @@ def init_state(universe: StoryUniverse) -> StoryCurrentState:
         chapter_completed=0,
         active_conflicts=[universe.main_plotline.core_goal or universe.story_center],
         character_status=chars,
-        faction_balance={"外门": "赵魁派系占优", "内门": "观望", "暗处": "血煞盟潜伏"},
+        faction_balance={
+            "外门": "赵魁派系占优",
+            "内门": "观望",
+            "暗处": "血煞盟潜伏",
+        },
         hidden_clues=["古碑异动", "灵米贪污"],
     )
 
@@ -59,7 +65,7 @@ def extract_delta(
     unresolved: list[str] = []
 
     ms = milestone_for(chapter)
-    if ms:
+    if ms and ms not in (universe.current_state or {}).get("milestones_done", []):
         new_facts.append(f"第{chapter}章达成：{ms}")
 
     for ch, name, change in RELATION_PROGRESSION:
@@ -76,10 +82,16 @@ def extract_delta(
         if hook.action_required:
             unresolved.append(hook.action_required)
         elif hook.cliff_question:
-            unresolved.append(hook.cliff_question[:60])
+            unresolved.append(hook.cliff_question[:40])
+        if hook.ending_hook:
+            for line in reversed(hook.ending_hook.split("\n")):
+                line = line.strip().strip("*").strip()
+                if len(line) > 10:
+                    new_facts.append(line[:50])
+                    break
 
     if blueprint.main_plot_progress:
-        new_facts.append(blueprint.main_plot_progress[:50])
+        new_facts.append(blueprint.main_plot_progress[:40])
 
     return ChapterStateDelta(
         chapter_number=chapter,
@@ -90,28 +102,9 @@ def extract_delta(
     )
 
 
-def apply_delta(
-    universe: StoryUniverse,
-    delta: ChapterStateDelta,
-    hook: ChapterHook | None = None,
-    chapter_body: str = "",
-    blueprint: ChapterBlueprint | None = None,
-) -> None:
+def apply_delta(universe: StoryUniverse, delta: ChapterStateDelta, hook: ChapterHook | None = None) -> None:
     raw = universe.current_state or {}
     state = StoryCurrentState(**raw) if raw else init_state(universe)
-
-    # 清理已承接的 pending_events
-    if chapter_body and state.pending_events:
-        resolved = list(state.resolved_events)
-        remaining = []
-        for event in state.pending_events:
-            if _event_addressed(event, chapter_body, blueprint):
-                if event not in resolved:
-                    resolved.append(event)
-            else:
-                remaining.append(event)
-        state.pending_events = remaining
-        state.resolved_events = resolved[-10:]
 
     state.chapter_completed = delta.chapter_number
     if delta.milestone_reached and delta.milestone_reached not in state.milestones_done:
@@ -127,14 +120,11 @@ def apply_delta(
             name, status = rel.split("：", 1)
             state.character_status[name] = status
 
-    # 新钩子写入 pending（在清理之后）
-    new_pending = list(state.pending_events)
-    for u in delta.unresolved_hooks:
-        if u and u not in new_pending:
-            new_pending.append(u)
-    if hook and hook.action_required and hook.action_required not in new_pending:
-        new_pending.insert(0, hook.action_required)
-    state.pending_events = new_pending[:3]
+    state.pending_events = delta.unresolved_hooks[:3]
+    if hook and hook.action_required:
+        state.pending_events = [hook.action_required] + [
+            e for e in state.pending_events if e != hook.action_required
+        ][:2]
 
     deltas = list(state.recent_deltas)
     deltas.append(delta.model_dump())
@@ -148,24 +138,4 @@ def apply_delta(
     if ch >= 30:
         state.faction_balance["暗处"] = "血煞盟浮出水面"
 
-    # 里程碑完成标记：仅在本章号 >= 里程碑章号且三个动作均落地时
-    planner = MilestonePlanner()
-    node = planner.target_for_chapter(universe, ch)
-    if node and chapter_body and ch >= node["chapter"]:
-        actions = node.get("actions", [])
-        if actions and all(a[:25] in chapter_body for a in actions):
-            planner.mark_completed(universe, node["chapter"])
-
     universe.current_state = state.model_dump()
-
-
-def _event_addressed(event: str, body: str, blueprint: ChapterBlueprint | None) -> bool:
-    if blueprint and blueprint.scenes:
-        first = blueprint.scenes[0].purpose
-        if first.startswith("承接上章钩子") and event[:15] in first:
-            return True
-    keywords = [w for w in event.replace("，", " ").split() if len(w) >= 2]
-    if not keywords:
-        keywords = [event[:8]]
-    hits = sum(1 for k in keywords if k in body)
-    return hits >= max(1, len(keywords) // 2)

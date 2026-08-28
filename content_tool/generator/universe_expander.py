@@ -43,9 +43,6 @@ class UniverseExpander:
             "words_per_chapter": list(quota.words_per_chapter),
             "description": quota.description,
         }
-        from content_tool.generator.universe_validator import validate_universe
-        if genre_id in ("xuanhuan", "wuxia", "xianxia", "transmigration", "system"):
-            validate_universe(universe)
         return universe
 
     def _expand_xuanhuan_family(self, profile, kw: str, clf) -> StoryUniverse:
@@ -289,36 +286,11 @@ class UniverseExpander:
                 "每境突破需天时地利，强行突破易走火入魔",
                 "苟道者讲究「藏劲于骨」，气息可压低一至两个小境界",
             ],
-            "geography": [
-                {
-                    "name": "剑坪石阶",
-                    "visual": "石阶长满青苔，踩上去有细碎碎石滑动声，两侧立着斑驳木人桩",
-                },
-                {
-                    "name": "执事堂后厨",
-                    "visual": "灶火终年不灭，墙上挂着发黑的灵米量斗，角落里堆着发霉的草袋",
-                },
-                {
-                    "name": "后山禁地入口",
-                    "visual": "两株枯松夹道，石门上刻着褪色禁制符文，夜里有冷风如刀",
-                },
-                {
-                    "name": "杂居区最后一排茅屋",
-                    "visual": "屋顶漏雨，墙皮剥落，门缝永远塞着破布挡风",
-                },
-                {
-                    "name": "血煞盟暗桩市集",
-                    "visual": "宗门外三里黑市，灯笼血红，摊位下藏着刻有血纹的铜钱",
-                },
-                {
-                    "name": "藏经阁废墟",
-                    "visual": "断壁残垣间斜生古藤，残页在风里翻飞，扫地老人的扫帚痕印在尘上",
-                },
-                {
-                    "name": "灵米仓背阴处",
-                    "visual": "潮湿阴冷，木梁上结霜，老鼠在粮袋间穿梭，地上有可疑的拖拽痕迹",
-                },
-            ],
+            "geography": {
+                "青云宗外门": "杂役弟子聚居，资源匮乏，靠近后山禁地",
+                "后山禁地": "古碑所在，宗门封禁千年，夜间有诡异剑鸣",
+                "青州城": "宗门外最大的坊市，三教九流汇聚",
+            },
             "factions": {
                 "青云宗": "正道大宗，内门外门矛盾深重",
                 "血煞盟": "邪道势力，以精血修炼，渗透外围",
@@ -329,9 +301,9 @@ class UniverseExpander:
                 "百年前青云宗内乱，外门地位一落千丈",
             ],
             "world_rules": [
-                "强者为尊具象为：外门弟子每月灵米按境界分档，淬体三重只能领稀粥，淬体六重可领整碗干饭，低于三重者连粥都领不全",
-                "禁地擅入者死具象为：后山石门每晚子时自行闭合，擅闯者次日必在崖底发现尸体，宗门只以「试炼意外」草草结案",
-                "武道突破具象为：淬体境每升一重，筋骨会发出轻微爆鸣；苟道者用《龟息养元诀》可将爆鸣压至几乎不可闻，但丹田会短暂发热",
+                "强者为尊，但宗门律令约束外门",
+                "禁地擅入者死，但古碑会主动感应有缘人",
+                "武道一途，活着才是硬道理",
             ],
             "hidden_truths": [
                 "古碑选中之人将以「苟道」重塑圣途",

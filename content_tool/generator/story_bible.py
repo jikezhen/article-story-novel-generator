@@ -10,7 +10,6 @@ from content_tool.generator.milestone_planner import MilestonePlanner
 from content_tool.generator.universe_expander import UniverseExpander
 from content_tool.generator.universe_models import ChapterBlueprint, StoryUniverse
 from content_tool.models import ContentProfile
-from content_tool.research.scope_resolver import GenerationScope
 from content_tool.generator.work_planner import plan_from_profile
 
 
@@ -36,11 +35,7 @@ class StoryBibleService:
 
         setting_val = profile.world.get("setting", {})
         val = setting_val.get("value", "") if isinstance(setting_val, dict) else str(setting_val)
-        if (
-            profile.semantics.get("setting_placeholder")
-            or "原创环境" in str(val)
-            or str(val).startswith("[需")
-        ):
+        if profile.semantics.get("setting_placeholder") or "原创环境" in str(val):
             universe.setting_placeholder = True
             self.env_generator.apply_to_universe(universe)
 
@@ -48,7 +43,6 @@ class StoryBibleService:
             universe.generation_plan = profile.generation_plan
             universe.target_chapters = int(profile.generation_plan.get("total_chapters", 100))
 
-        # MilestonePlanner 自动生成里程碑路线图
         self.milestone_planner.plan(universe)
 
         plan = plan_from_profile(profile)
@@ -67,9 +61,7 @@ class StoryBibleService:
         db.save_universe(universe)
         return universe
 
-    def get_chapter_blueprint(
-        self, universe: StoryUniverse, chapter: int
-    ) -> ChapterBlueprint:
+    def get_chapter_blueprint(self, universe: StoryUniverse, chapter: int) -> ChapterBlueprint:
         for bp in universe.chapter_blueprints:
             if bp.chapter_number == chapter:
                 return bp

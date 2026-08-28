@@ -93,7 +93,7 @@ class FullWorkGenerator:
             body = ""
             data: dict = {}
             for attempt in range(CriticAgent.MAX_REWRITES + 1):
-                data = self.writer.write_chapter(universe, blueprint, ctx, profile)
+                data = self.writer.write_chapter(universe, blueprint, ctx)
                 body = data.get("content", "")
                 if attempt < CriticAgent.MAX_REWRITES:
                     review = critic.evaluate_offline(
@@ -165,7 +165,7 @@ class FullWorkGenerator:
             # 逐章强制更新 current_state
             if hook_obj:
                 delta = extract_delta(ch_num, blueprint, hook_obj, universe)
-                apply_delta(universe, delta, hook_obj, chapter_body=body, blueprint=blueprint)
+                apply_delta(universe, delta, hook_obj)
                 db.save_universe(universe)
 
         work.total_words = total_words
