@@ -1,0 +1,32 @@
+id: sweet_pet
+match_tropes: ["甜宠", "霸总", "先婚后爱"]
+match_categories: ["甜宠"]
+default_content_form: novel
+category: 甜宠
+emotions: ["甜", "治愈"]
+audience_persona: "追求甜蜜治愈的女性读者"
+emotional_needs: ["被偏爱", "安全感", "日常甜蜜"]
+must_include: ["细节宠溺", "双向奔赴", "小误会快速和解"]
+must_avoid: ["过度虐心", "三观不正"]
+setting: 现代都市
+tone: 甜宠治愈
+theme: 遇见对的人，日常也是糖
+premise: "一场{keyword}意外让两人绑定，从互看不顺眼到甜到齁的日常"
+main_conflict: 误会与真心
+target_chapters: 25
+words_per_chapter: 2000
+amplify_instructions:
+  - "宠溺细节要具体可感"
+  - "吃醋场面要可爱不狗血"
+shareable_moments: ["公开秀恩爱", "雨中告白"]
+article_length: 2200
+article_structure:
+  - "甜宠小说必备元素"
+  - "让人上头的甜宠名场面"
+  - "甜宠小说推荐清单"
+characters:
+  - name: 女主
+    role: protagonist
+    traits: ["独立", "偶尔迷糊"]
+    goal: 找到真爱
+    arc: 从防备到敞开心扉

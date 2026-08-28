@@ -1,0 +1,32 @@
+id: suspense
+match_tropes: ["悬疑", "推理"]
+match_categories: ["悬疑"]
+default_content_form: story
+category: 悬疑
+emotions: ["紧张", "烧脑"]
+audience_persona: "喜欢推理和解谜的读者"
+emotional_needs: ["智力挑战", "反转惊喜", "真相冲击"]
+must_include: ["线索埋伏", "合理反转", "逻辑自洽"]
+must_avoid: ["强行反转", "线索缺失"]
+setting: 封闭空间/小镇
+tone: 紧张悬疑
+theme: 真相永远比想象更残酷
+premise: "围绕{keyword}展开的离奇事件，层层剥茧逼近真相"
+main_conflict: 真凶 vs 追查者
+target_chapters: 15
+words_per_chapter: 3500
+amplify_instructions:
+  - "每章结尾留悬念"
+  - "反转前给足伏笔"
+shareable_moments: ["真相反转", "最后一分钟营救"]
+article_length: 3000
+article_structure:
+  - "悬疑故事的核心技巧"
+  - "经典悬疑套路分析"
+  - "悬疑短篇推荐"
+characters:
+  - name: 侦探
+    role: protagonist
+    traits: ["敏锐", "执着"]
+    goal: 揭开真相
+    arc: 从旁观到深陷其中

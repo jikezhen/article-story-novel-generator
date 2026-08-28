@@ -1,0 +1,52 @@
+id: siai
+match_tropes: ["四爱", "女强男弱", "身份反转"]
+match_categories: ["四爱"]
+default_content_form: novel
+category: 四爱
+emotions: ["甜", "爽", "反差"]
+audience_persona: "18-35岁女性读者，喜欢女强男弱反差萌"
+emotional_needs: ["身份反转爽感", "细腻情感", "反差萌"]
+must_include: ["女主强势但有柔软面", "男主外冷内热", "身份反转名场面"]
+must_avoid: ["油腻霸总套路", "无脑虐"]
+setting: 现代都市
+tone: 甜爽
+platform_style: 晋江/番茄风格
+theme: 打破性别刻板印象的爱情
+premise: "表面强势的{keyword}女主，遇上看似柔弱实则深藏不露的男主，两人在身份反转中擦出火花"
+main_conflict: 社会偏见 vs 真爱，身份秘密 vs 信任危机
+target_chapters: 30
+words_per_chapter: 2500
+hooks: ["开篇身份误会", "中期当众反转", "结局双向奔赴"]
+amplify_instructions:
+  - "打脸节奏比同类快1.5倍"
+  - "男主脆弱面仅女主可见"
+  - "每次反转后加围观震惊描写"
+shareable_moments: ["当众身份反转", "男主为女主挡刀", "双向告白"]
+golden_line_directions: ["谁说女子不如男", "你护我周全，我为你撑腰"]
+article_length: 2800
+article_structure:
+  - "什么是四爱小说？读者为什么爱看"
+  - "四爱小说经典套路与人物设定"
+  - "10部高分四爱小说推荐"
+  - "四爱小说写作技巧与避坑"
+emotion_map:
+  - beat: shame_recognition
+    position: "0-5%"
+    instruction: "开篇用身份误会制造好奇"
+  - beat: desire_engine
+    position: "25-40%"
+    instruction: "第一次身份反转，爽感拉满"
+  - beat: climax_hook
+    position: "章末"
+    instruction: "留下未解秘密或情感悬念"
+characters:
+  - name: 林晚
+    role: protagonist
+    traits: ["外冷内热", "事业型女强人"]
+    goal: 证明自己的价值
+    arc: 从独当一面到学会依赖
+  - name: 沈知微
+    role: protagonist
+    traits: ["表面柔弱", "实则深藏不露"]
+    goal: 守护女主
+    arc: 从隐藏到勇敢站出来

@@ -1,0 +1,157 @@
+# 24 大分类注册表 — 关键词仅作切入点，故事以分类规格「编」出来
+
+genres:
+  wuxia:
+    name: 武侠
+    match_terms: [武侠, 江湖, 剑客, 刀客, 门派, 镖局, 侠义]
+    story_centers: [江湖恩怨, 门派争霸, 神兵出世, 侠之大者]
+    tone: 快意恩仇
+  xianxia:
+    name: 仙侠
+    match_terms: [仙侠, 修仙, 飞升, 渡劫, 仙门, 灵根, 丹药]
+    story_centers: [修仙问道, 仙魔大战, 情劫轮回, 飞升之路]
+    tone: 飘逸空灵
+  xuanhuan:
+    name: 玄幻
+    match_terms: [玄幻, 武道, 成圣, 苟, 宗门, 血脉, 圣体, 大陆, 天才, 废柴]
+    story_centers: [宗门权力博弈, 上古遗迹争夺, 境界突破与天道反噬, 隐世强者回归]
+    tone: 热血升级
+  transmigration:
+    name: 穿越
+    match_terms: [穿越, 异界, 来到, 魂穿, 身穿]
+    story_centers: [现代知识降维打击, 身份错位, 改写历史, 异世界生存]
+    tone: 新奇反差
+  rebirth:
+    name: 重生
+    match_terms: [重生, 回到, 再活, 前世, 重来]
+    story_centers: [弥补遗憾, 复仇打脸, 改写命运, 抢占机缘]
+    tone: 爽文逆袭
+  scifi:
+    name: 科幻
+    match_terms: [科幻, 星际, 机甲, 外星, 文明, 太空, 三体]
+    story_centers: [星际战争, 人工智能觉醒, 文明存亡, 时空悖论]
+    tone: 硬核想象
+  nüpin:
+    name: 女频
+    match_terms: [女频, 女主, 大女主, 女强]
+    story_centers: [女性成长, 事业爱情双丰收, 打破偏见]
+    tone: 细腻坚韧
+  sweet_romance:
+    name: 甜宠
+    match_terms: [甜宠, 宠溺, 撒糖, 甜文, 蜜恋]
+    story_centers: [双向奔赴, 日常撒糖, 护短宠溺]
+    tone: 甜暖治愈
+  angst_romance:
+    name: 虐恋
+    match_terms: [虐恋, 虐心, 破镜, 误会]
+    story_centers: [误会分离, 破镜重圆, 刻骨铭心]
+    tone: 虐后甜
+  palace:
+    name: 宫斗
+    match_terms: [宫斗, 后宫, 嫔妃, 皇后, 夺嫡]
+    story_centers: [后宫权谋, 夺嫡之争, 伴君伴虎]
+    tone: 步步惊心
+  urban:
+    name: 都市
+    match_terms: [都市, 职场, 商战, 豪门, 总裁]
+    story_centers: [职场逆袭, 商战博弈, 豪门恩怨]
+    tone: 现实接地气
+  mystery:
+    name: 悬疑
+    match_terms: [悬疑, 推理, 侦探, 凶手, 密室]
+    story_centers: [层层剥茧, 真相反转, 人性拷问]
+    tone: 紧张烧脑
+  horror:
+    name: 恐怖
+    match_terms: [恐怖, 惊悚, 鬼, 诡异, 凶宅]
+    story_centers: [未知恐惧, 生存逃生, 禁忌揭开]
+    tone: 阴森压迫
+  historical:
+    name: 历史
+    match_terms: [历史, 朝代, 帝王, 将相, 架空历史]
+    story_centers: [朝堂风云, 战争谋略, 改写历史]
+    tone: 厚重磅礴
+  military:
+    name: 军事
+    match_terms: [军事, 战争, 特种兵, 抗战, 军旅]
+    story_centers: [铁血军旅, 战争谋略, 家国情怀]
+    tone: 铁血豪情
+  game:
+    name: 游戏网游
+    match_terms: [网游, 游戏, 全息, 副本, 公会, 电竞]
+    story_centers: [虚拟与现实交织, 全服争霸, 隐藏任务]
+    tone: 热血竞技
+  sports:
+    name: 竞技
+    match_terms: [竞技, 足球, 篮球, 赛车, 奥运]
+    story_centers: [逆袭夺冠, 团队荣耀, 伤病复出]
+    tone: 热血励志
+  supernatural:
+    name: 灵异
+    match_terms: [灵异, 捉鬼, 道士, 阴阳, 怪谈]
+    story_centers: [人鬼博弈, 因果报应, 都市怪谈]
+    tone: 诡谲神秘
+  apocalypse:
+    name: 末世
+    match_terms: [末世, 丧尸, 废土, 灾变, 囤货]
+    story_centers: [生存法则, 人性考验, 重建文明]
+    tone: 绝望与希望
+  system:
+    name: 系统流
+    match_terms: [系统, 面板, 签到, 任务奖励]
+    story_centers: [系统博弈, 任务陷阱, 利用规则]
+    tone: 爽感节奏
+  infinite:
+    name: 无限流
+    match_terms: [无限, 主神, 轮回, 副本世界]
+    story_centers: [多世界副本, 团队协作, 主神阴谋]
+    tone: 紧张多元
+  siai:
+    name: 四爱
+    match_terms: [四爱, 女强男弱, GB]
+    story_centers: [身份反转, 打破刻板, 双向救赎]
+    tone: 甜爽反差
+  danmei:
+    name: 耽美
+    match_terms: [耽美, BL, 双男主]
+    story_centers: [双向奔赴, 命运羁绊, 并肩作战]
+    tone: 细腻深情
+  realistic:
+    name: 现实题材
+    match_terms: [现实, 生活, 家庭, 社会, 纪实]
+    story_centers: [社会百态, 小人物命运, 时代变迁]
+    tone: 平实深刻
+
+# 内容体量保底规格（每次生成必须达标）
+content_quotas:
+  article:
+    min_words: 2500
+    max_words: 6000
+    description: SEO/资讯文章
+  story_short:
+    min_words: 8000
+    max_words: 15000
+    min_chapters: 1
+    description: 短篇故事（单篇完结）
+  story_medium:
+    min_words: 15000
+    max_words: 50000
+    min_chapters: 3
+    words_per_chapter: [3000, 5000]
+    description: 中短篇
+  novel_short:
+    min_chapters: 30
+    max_chapters: 80
+    words_per_chapter: [2500, 3500]
+    description: 中长篇连载
+  novel_long:
+    min_chapters: 100
+    max_chapters: 500
+    words_per_chapter: [3000, 4000]
+    description: 长篇连载
+
+# 关键词角色定义
+keyword_role:
+  principle: 关键词是「切入点」，不是故事中心
+  entry_hook: 从关键词提取一个开场钩子（≤50字）
+  forbidden: 正文中反复堆砌关键词原文、把关键词当标题复读

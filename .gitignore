@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+venv/
+data/content_tool.db
+data/output/*
+!data/output/.gitkeep
+*.log
+.DS_Store

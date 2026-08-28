@@ -1,0 +1,30 @@
+id: default
+match_tropes: []
+match_categories: []
+default_content_form: article
+category: 通用
+emotions: ["共鸣"]
+audience_persona: "泛内容消费者"
+emotional_needs: ["有用", "有趣", "有共鸣"]
+must_include: ["实用信息", "个人观点", "案例"]
+must_avoid: ["空洞废话", "关键词堆砌"]
+setting: 现实
+tone: 专业友好
+theme: 为用户提供真正有价值的内容
+premise: "围绕{keyword}展开的深度解读与实用指南"
+main_conflict: 用户痛点 vs 解决方案
+target_chapters: 1
+words_per_chapter: 2500
+amplify_instructions:
+  - "用具体案例代替抽象描述"
+  - "每段解决一个子问题"
+shareable_moments: ["核心观点总结", "独家见解"]
+golden_line_directions: ["一句话点醒读者"]
+article_length: 2500
+article_structure:
+  - "引言：为什么这个话题重要"
+  - "核心概念解析"
+  - "实操方法与案例"
+  - "常见问题与避坑"
+  - "总结与行动建议"
+characters: []

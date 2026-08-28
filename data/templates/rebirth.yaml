@@ -1,0 +1,35 @@
+id: rebirth
+match_tropes: ["重生", "逆袭", "复仇"]
+match_categories: ["重生"]
+default_content_form: novel
+category: 重生逆袭
+emotions: ["爽", "复仇"]
+audience_persona: "喜欢逆袭打脸的网文读者"
+emotional_needs: ["前世遗憾弥补", "打脸快感", "命运掌控感"]
+must_include: ["前世记忆优势", "关键节点反转", "仇人后悔"]
+must_avoid: ["无脑金手指", "逻辑硬伤"]
+setting: 都市/古代可切换
+tone: 爽文
+platform_style: 起点/番茄
+theme: 重来一次，改写命运
+premise: "重生回到{keyword}关键节点的主角，利用前世记忆步步为营，逆袭打脸"
+main_conflict: 前世仇人 vs 重生主角
+target_chapters: 50
+words_per_chapter: 3000
+hooks: ["重生觉醒", "首次小胜", "大仇得报"]
+amplify_instructions:
+  - "每次打脸要有围观者反应"
+  - "前世今生对比描写"
+shareable_moments: ["当众揭穿", "仇人跪求"]
+golden_line_directions: ["这一世，我不会再犯同样的错"]
+article_length: 2500
+article_structure:
+  - "重生小说为什么让人上瘾"
+  - "经典重生套路解析"
+  - "高分重生小说推荐"
+characters:
+  - name: 主角
+    role: protagonist
+    traits: ["冷静", "有城府"]
+    goal: 改写命运
+    arc: 从隐忍到掌控全局

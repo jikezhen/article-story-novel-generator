@@ -1,0 +1,74 @@
+id: wuxia
+structure_only: true
+setting_placeholder: true
+match_tropes: ["武道", "修仙", "苟", "成圣", "玄幻", "穿越"]
+match_categories: ["武道", "玄幻", "修仙"]
+default_content_form: novel
+category: 武道玄幻
+emotions: ["爽", "热血", "隐忍"]
+
+quota:
+  target_chapters: 100
+  words_per_chapter: 3000
+  article_length: 2800
+
+conflict_types:
+  - 身份曝光
+  - 打脸反转
+  - 势力角力
+  - 扮猪吃虎
+  - 禁地探秘
+
+emotion_beats:
+  - chapter: 1
+    beat: setup
+    required_turn: 确立生存策略
+  - chapter: 5
+    beat: tension
+    required_turn: 首次被迫出手
+  - chapter: 10
+    beat: reversal
+    required_turn: 小胜引出更大危机
+  - chapter: 30
+    beat: escalation
+    required_turn: 暗势力浮出水面
+  - chapter: 50
+    beat: midpoint
+    required_turn: 身份濒临曝光
+  - chapter: 100
+    beat: finale
+    required_turn: 主线收束
+
+audience_persona: "喜欢苟道流、低调发育的玄幻读者"
+emotional_needs: ["扮猪吃虎", "厚积薄发", "境界碾压的快感"]
+must_include: ["主角低调隐忍", "关键时刻一鸣惊人", "武道境界体系"]
+must_avoid: ["无脑开挂", "逻辑崩坏", "照搬模板环境描写"]
+tone: 热血中带诙谐
+platform_style: 起点/番茄玄幻风
+theme: 在强者如林的武道世界，以苟道智慧步步成圣
+main_conflict: 想苟 vs 世道逼人；隐藏实力 vs 守护所爱
+hooks: ["穿越觉醒", "第一次被迫出手", "暗中突破大境界"]
+amplify_instructions:
+  - "打脸前要有足够的压抑铺垫"
+  - "突破境界时要有天地异象但主角尽量遮掩"
+  - "用内心吐槽强化苟道人设"
+  - "调研缺失时须原创环境与对话，严禁照搬模板原句"
+shareable_moments: ["众人嘲笑后反转", "暗中突破震惊全场", "一句苟道名言"]
+golden_line_directions: ["我不是不强，只是不想惹麻烦", "武道一途，活着才是硬道理"]
+article_structure: []
+characters:
+  - name: 陈安
+    role: protagonist
+    traits: ["谨慎", "腹黑", "天赋异禀但藏得深"]
+    goal: 在武道世界安稳成圣
+    arc: 从只想苟活到不得不扛起责任
+  - name: 赵魁
+    role: antagonist
+    traits: ["嚣张", "外门一霸"]
+    goal: 欺压新人立威
+    arc: 被打脸后怀恨在心
+  - name: 林素衣
+    role: supporting
+    traits: ["清冷", "剑道天才"]
+    goal: 追求剑道极致
+    arc: 发现陈安的不凡
