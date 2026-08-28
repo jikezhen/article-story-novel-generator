@@ -2,7 +2,9 @@
 
 AI 内容生产工具：关键词调研 → 挖词入队 → 共鸣式内容生成 → SEO 包装 → 发布。
 
-完整设计文档见 [docs/实施功能设计.md](docs/实施功能设计.md)。
+完整设计文档见 [docs/实施功能设计.md](docs/实施功能设计.md)。  
+**使用说明书**（安装、CLI、API、跨项目调用）：[docs/使用说明书.md](docs/使用说明书.md)  
+**GitHub**：<https://github.com/jikezhen/article-story-novel-generator>
 
 ## 快速开始
 
